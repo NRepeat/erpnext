@@ -78,6 +78,7 @@ doctype_js = {
 	"Event": "public/js/event.js",
 	"Newsletter": "public/js/newsletter.js",
 	"Contact": "public/js/contact.js",
+	"Item": "public/js/item_variant_grid.js",
 }
 doctype_list_js = {
 	"Code List": [
@@ -438,7 +439,10 @@ doc_events = {
 		"validate": "erpnext.accounts.doctype.accounting_period.accounting_period.validate_accounting_period_on_doc_save",
 	},
 	"Item": {
-		"on_update": "erpnext.stock.doctype.item.item_search.reindex_item",
+		"on_update": [
+			"erpnext.stock.doctype.item.item_search.reindex_item",
+			"erpnext.stock.doctype.item.variant_grid.cascade_price_to_variants",
+		],
 		"after_rename": "erpnext.stock.doctype.item.item_search.reindex_renamed_item",
 	},
 	("Item", "Customer", "Supplier"): {
